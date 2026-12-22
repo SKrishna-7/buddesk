@@ -1,32 +1,39 @@
-name: Publish beta release
+name: Build and publish installers
 
 on:
   push:
-    tags:
-      - v-1
-  workflow_dispatch:
+    tags: ['v*']
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-v-1
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    if: github.ref_name != 'v-1'
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Verify installer checksums
-        working-directory: website/downloads
-        run: sha256sum -c Bud-Desk-0.8.1-SHA256.txt
-      - name: Publish release and attach installers
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis python3-pip python3-gi
+      - name: Build installers and checksums
+        run: |
+          version=$(cat VERSION)
+          ./build-deb.sh
+          PIP_BIN=/usr/bin/pip3 ./windows/build-installer.sh
+          cd dist
+          sha256sum "BudDesk-Setup-$version.exe" "bud-desk_${version}_all.deb" > "Bud-Desk-$version-SHA256.txt"
+      - name: Publish a new release
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
         run: |
-          if ! gh release view v-1 >/dev/null 2>&1; then
-            gh release create v-1 --verify-tag --prerelease --title "Bud Desk v-1 Beta" --notes-file releases/v-1.md
-          fi
-          gh release upload v-1 website/downloads/BudDesk-Setup-0.8.1.exe website/downloads/bud-desk_v.1_all.deb website/downloads/Bud-Desk-0.8.1-SHA256.txt --clobber
+          version=$(cat VERSION)
+          gh release create "$TAG" --verify-tag --generate-notes \
+            "dist/BudDesk-Setup-$version.exe" "dist/bud-desk_${version}_all.deb" \
+            "dist/Bud-Desk-$version-SHA256.txt"

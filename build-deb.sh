@@ -3,7 +3,7 @@ set -euo pipefail
 umask 022
 cd -- "$(dirname -- "$0")"
 
-version=0.8.1
+version=$(cat VERSION)
 package=bud-desk
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT

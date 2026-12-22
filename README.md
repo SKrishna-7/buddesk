@@ -140,12 +140,9 @@ Alternatively, deploy from the repository root using the included `vercel.json`,
 
 ### Publish the GitHub release
 
-The [release workflow](.github/workflows/release.yml) publishes a beta release and uploads the Windows installer, Ubuntu package and checksums. It runs when the `v-1` tag is pushed. To refresh the existing release assets, open **Actions → Publish beta release → Run workflow** and select `main`.
+The [release workflow](.github/workflows/release.yml) builds both installers from the tagged source and attaches them with a SHA-256 checksum file. The existing `v-1` beta keeps its original assets and download links. The workflow skips that tag.
 
-The workflow reads installers from `website/downloads/` and checks their SHA-256 hashes before uploading them. Keep the Ubuntu release asset named `bud-desk_v.1_all.deb` to match the website button.
-
-For future versions, update the release tag, installer assets, checksums, workflow, website links and README together.
-
+For a new release, set the three-part application version in `VERSION` and point the README and website buttons at the new tag under GitHub Releases. Use the filenames `BudDesk-Setup-<version>.exe`, `bud-desk_<version>_all.deb` and `Bud-Desk-<version>-SHA256.txt`. Push a new tag beginning with `v` when ready to publish.
 
 ## Current limitations and roadmap
 

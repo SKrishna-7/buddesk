@@ -2,7 +2,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
-APP_VERSION="${APP_VERSION:-0.8.1}"
+APP_VERSION=$(cat ../VERSION)
 PY_VERSION=3.12.8
 WORK_DIR="${WORK_DIR:-/tmp/buddesk-winbuild}"
 STAGE="$WORK_DIR/stage"

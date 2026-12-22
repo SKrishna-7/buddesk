@@ -13,3 +13,4 @@ dist/
 /windows/build/
 .vercel/
 .openai/
+/website/downloads/
