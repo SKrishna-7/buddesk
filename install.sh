@@ -5,7 +5,7 @@ data_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 app_dir="$data_dir/bud-desk"
 app_id=io.github.buddesk.Panel
 install -d "$app_dir" "$data_dir/applications" "$data_dir/icons/hicolor/scalable/apps"
-install -m 644 devices.py listening.py airpods.py oneplus.py indicator.py panel.css bud-desk.svg "$app_dir"
+install -m 644 gtk_runtime.py panels_gtk.py device_actions_gtk.py devices.py listening.py airpods.py oneplus.py indicator.py panel.css bud-desk.svg "$app_dir"
 install -d "$app_dir/artwork"
 install -d "$app_dir/windows"
 install -m 644 windows/bud_tools.py windows/galaxy.py windows/soundcore.py "$app_dir/windows/"
