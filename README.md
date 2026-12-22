@@ -21,10 +21,10 @@ Bud Desk brings battery monitoring, everyday audio controls and compatible headp
 
 | Platform | Version | Installer |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | 0.8.1 beta | [BudDesk-Setup-0.8.1.exe](website/downloads/BudDesk-Setup-0.8.1.exe) |
-| Ubuntu / GNOME | 0.8.1 beta | [bud-desk_0.8.1_all.deb](website/downloads/bud-desk_0.8.1_all.deb) |
+| Windows 10 / 11 x64 | 0.8.1 beta | [BudDesk-Setup-0.8.1.exe](https://github.com/SKrishna-7/buddesk/releases/download/v-1/BudDesk-Setup-0.8.1.exe) |
+| Ubuntu / GNOME | 0.8.1 beta | [bud-desk_v.1_all.deb](https://github.com/SKrishna-7/buddesk/releases/download/v-1/bud-desk_v.1_all.deb) |
 
-[SHA-256 checksums](website/downloads/Bud-Desk-0.8.1-SHA256.txt)
+[SHA-256 checksums](https://github.com/SKrishna-7/buddesk/releases/download/v-1/Bud-Desk-0.8.1-SHA256.txt)
 
 The Windows installer bundles the Python runtime and the desktop application. Windows AirPods advanced controls require a compatible AAP driver that is separately distributed.
 
@@ -33,7 +33,7 @@ The Windows installer bundles the Python runtime and the desktop application. Wi
 Download the Debian package and open it with your package installer, or run the following in the download directory.
 
 ```bash
-sudo apt install ./bud-desk_0.8.1_all.deb
+sudo apt install ./bud-desk_v.1_all.deb
 bud-desk
 ```
 
