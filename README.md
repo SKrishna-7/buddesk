@@ -3,7 +3,7 @@
   <h1>Bud Desk</h1>
   <p><strong>Wireless listening, under your control.</strong></p>
   <p>A desktop control panel for wireless earbuds and headphones on Ubuntu and Windows.</p>
-  <img alt="Version" src="https://img.shields.io/badge/version-0.8.1%20beta-ff814e">
+  <img alt="Version" src="https://img.shields.io/badge/release-v--1%20beta-ff814e">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Ubuntu%20%7C%20Windows-333333">
   <img alt="Language" src="https://img.shields.io/badge/language-Python-3776ab">
 </div>
@@ -19,12 +19,14 @@ Bud Desk brings battery monitoring, everyday audio controls and compatible headp
 
 ## Download
 
-| Platform | Version | Installer |
+| Platform | Release | Installer |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | 0.8.1 beta | [BudDesk-Setup-0.8.1.exe](https://github.com/SKrishna-7/buddesk/releases/download/v-1/BudDesk-Setup-0.8.1.exe) |
-| Ubuntu / GNOME | 0.8.1 beta | [bud-desk_v.1_all.deb](https://github.com/SKrishna-7/buddesk/releases/download/v-1/bud-desk_v.1_all.deb) |
+| Windows 10 / 11 x64 | v-1 beta | [BudDesk-Setup-0.8.1.exe](https://github.com/SKrishna-7/buddesk/releases/download/v-1/BudDesk-Setup-0.8.1.exe) |
+| Ubuntu / GNOME | v-1 beta | [bud-desk_v.1_all.deb](https://github.com/SKrishna-7/buddesk/releases/download/v-1/bud-desk_v.1_all.deb) |
 
 [SHA-256 checksums](https://github.com/SKrishna-7/buddesk/releases/download/v-1/Bud-Desk-0.8.1-SHA256.txt)
+
+Release **v-1** packages application build **0.8.1**. The Ubuntu asset is named `bud-desk_v.1_all.deb`.
 
 The Windows installer bundles the Python runtime and the desktop application. Windows AirPods advanced controls require a compatible AAP driver that is separately distributed.
 
@@ -130,11 +132,20 @@ Open http://localhost:8000.
 ### Deploy to Vercel
 
 1. Import this GitHub repository into Vercel.
-2. Keep the repository root as the Root Directory.
-3. Choose the Other framework preset. The included `vercel.json` sets the output directory to `website`.
-4. Deploy. The page and the beta download files are served together.
+2. Set Root Directory to `website` and choose the Other framework preset.
+3. Set Output Directory to `.`. Leave Build Command and Install Command empty.
+4. Deploy. Download buttons use the assets attached to the GitHub `v-1` release.
 
-Update the two downloadable installers and the checksum file under `website/downloads/` for future releases, and update the page and README version labels.
+Alternatively, deploy from the repository root using the included `vercel.json`, which sets Output Directory to `website`.
+
+### Publish the GitHub release
+
+The [release workflow](.github/workflows/release.yml) publishes a beta release and uploads the Windows installer, Ubuntu package and checksums. It runs when the `v-1` tag is pushed. To refresh the existing release assets, open **Actions → Publish beta release → Run workflow** and select `main`.
+
+The workflow reads installers from `website/downloads/` and checks their SHA-256 hashes before uploading them. Keep the Ubuntu release asset named `bud-desk_v.1_all.deb` to match the website button.
+
+For future versions, update the release tag, installer assets, checksums, workflow, website links and README together.
+
 
 ## Current limitations and roadmap
 
