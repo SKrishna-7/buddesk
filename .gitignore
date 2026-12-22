@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.log
+*.tmp
+/dist/
+/bud-desk-site/
+/BudDesk-Setup-*.exe
+/bud-desk_*.deb
+/windows/build/
+/windows/dist/
+.vercel/
+.openai/

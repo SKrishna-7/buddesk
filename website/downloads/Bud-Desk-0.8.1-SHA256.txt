@@ -1,0 +1,2 @@
+c39890e0243d56597f4ba0d9fac87697fcb00899dae105e3eb3cff934dbf0b76  BudDesk-Setup-0.8.1.exe
+dcf077c53644bcf97c2fc095ffc7bf4af0f34559479faf7a13ffa488d06b7f38  bud-desk_0.8.1_all.deb

@@ -1,0 +1,41 @@
+window.buddesk, .chrome { background: #151517; color: #f6f5f4; }
+.chrome { background: #1b1b1e; box-shadow: none; border-bottom: 1px solid #303034; }
+.brand, .section { font-size: 16px; font-weight: 700; }
+.device { font-size: 25px; font-weight: 700; }
+.detail, .caption, .overline { color: #b3b4bd; font-size: 13px; }
+.detail.connected { color: #86deb0; }
+.hero {
+  background: linear-gradient(to bottom, #34353a, #202023);
+  border: 1px solid #404045;
+  border-radius: 18px;
+  padding: 10px 16px 16px;
+}
+.reading { font-size: 40px; font-weight: 600; }
+.component-value { font-size: 25px; font-weight: 600; }
+.component-gauge { margin: 4px 20px 0; }
+.component-gauge trough, .component-gauge progress {
+  min-height: 5px; min-width: 0; border: none; border-radius: 3px; box-shadow: none;
+}
+.component-gauge trough { background: #47474c; }
+.component-gauge progress, levelbar block.filled { background: #ff814e; }
+.component-gauge.lowcharge progress, levelbar.lowcharge block.filled { background: #ffce87; }
+levelbar trough { border: none; background: transparent; padding: 0; }
+levelbar block { min-height: 6px; min-width: 3px; border: none; border-radius: 2px; margin-right: 2px; box-shadow: none; }
+levelbar block.empty { background: #424348; }
+.card { background: #202023; border: 1px solid #303034; border-radius: 16px; padding: 15px 17px; }
+.card separator { background: #38383c; }
+.buddesk .title { font-weight: 600; font-size: 13px; }
+.buddesk button {
+  background: #303034; color: #f6f5f4; border: 1px solid #404045; border-radius: 9px;
+  box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; padding: 6px 12px;
+}
+.buddesk button:hover { background: #414146; }
+.buddesk button.primary { background: #ff814e; color: #19191b; font-weight: 600; border-color: #ff814e; }
+.buddesk button.primary:hover { background: #ff996e; }
+.buddesk button:disabled { color: #aaaab0; background: #27272a; border-color: #323236; }
+.buddesk button.toggle { padding: 8px 5px; font-size: 12px; }
+.buddesk button.toggle:checked { color: #ffa47c; border-color: #ff814e; background: #492e24; }
+.buddesk scale trough, .buddesk switch { background: #48484d; border: none; }
+.buddesk scale highlight, .buddesk switch:checked { background: #ff814e; border: none; }
+.buddesk scale slider, .buddesk switch slider { background: #fafafa; border: none; }
+.issue { color: #ffa47c; }

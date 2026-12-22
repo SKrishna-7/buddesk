@@ -1,0 +1,68 @@
+# Bud Desk for Windows
+
+Native Windows 10/11 port of **Bud Desk** using Python, **PySide6** (Qt 6), Windows **BluetoothAPIs**, **SetupAPI**, **Core Audio (`pycaw` / `IPolicyConfig`)**, and **Winsock2 Bluetooth RFCOMM**.
+
+## What’s Included
+- **Device panel** — graphite theme, illustrated battery meters, volume and listening modes. Open ••• for paired devices, system settings, removal and Quit.
+- **Bluetooth headphone discovery & controls** — lists paired headphones, displays Windows-reported battery (`DEVPKEY_Bluetooth_Battery`), connects/disconnects audio services, and removes/unpairs devices from Windows.
+- **Windows Audio controls** — volume slider, mute toggle, **Audio profile** selector (switch between Stereo A2DP and Hands-Free HFP endpoints), and **Sound output** switcher (`IPolicyConfig::SetDefaultEndpoint`).
+- **System tray icon** — minimizes cleanly to the Windows notification area with a live battery percentage badge and quick-action context menu.
+- **HeyMelody RFCOMM listening controls** — noise cancellation / transparency / off, low-latency mode, dual-connection toggle, and connected device list for supported OnePlus, OPPO, and realme earbuds (using Winsock2 SDP lookup + `AF_BLUETOOTH` RFCOMM).
+- **Windows Settings shortcuts** — opens `ms-settings:bluetooth` and `ms-settings:sound`.
+- **Single-instance lock** — launching Bud Desk again brings the existing window to the front instead of creating duplicate tray icons.
+
+Windows 0.4.0 also checks Plug and Play service records and active audio endpoints when classifying paired Bluetooth Classic headphones. OnePlus, OPPO and realme model names can trigger a HeyMelody check when the vendor service is missing from Windows’ installed profiles. Bud Desk checks the reported product ID before offering listening controls.
+
+## Run on Windows
+1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/windows/) (check **"Add python.exe to PATH"**).
+2. Copy this `windows` folder to Windows (for example `C:\Users\shahi\Downloads\BudDesk-Windows`).
+3. Double-click **`run.bat`**.
+   - On first run, it creates `.venv`, installs `PySide6`, `pycaw`, and `comtypes`, and launches Bud Desk with no console window.
+
+### Manual run
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\pythonw bud_desk_win.py
+```
+
+## Build a standalone `.exe`
+Double-click **`build-exe.bat`** (on Windows). It packages the app using PyInstaller to:
+```
+dist\BudDesk.exe
+```
+
+## Run tests
+```powershell
+python -m unittest discover -s . -p "test_*.py" -v
+```
+
+## Platform notes
+- **AirPods noise control on Windows** uses an already running NTPods daemon with its AAP driver. Connect one pair and use the same Bluetooth device name in Windows and NTPods. Bud Desk reads the daemon's state and sends its SetAnc command over local named pipes. The bridge reports requested modes optimistically. The driver is distributed separately by NTPods and currently lacks Microsoft production signing. Without it, the Windows audio controls and Windows-reported battery are available. [NTPods for Windows](https://github.com/arctumn/ntpods/tree/main/windows)
+- **Connect / Disconnect:** Uses `BluetoothSetServiceState` for A2DP/HFP/HSP. Some Bluetooth stacks require toggling the device inside Windows Settings; when that happens, Bud Desk displays the Win32 error and provides the **Bluetooth settings** button.
+
+## Device settings in 0.7.0
+
+Open **Device settings & battery history** and choose a control, then a value and Save.
+Bud Desk stores up to 500 readings per selected device locally in %LOCALAPPDATA%\BudDesk.
+Low battery alerts start at 20%. Choose Off to disable alerts.
+
+- Galaxy Buds using Samsung's newer SPP service can report battery, placement, EQ, listening modes and latency.
+- Soundcore A3004, A3027, A3028, A3029, A3030, A3040 and A3936 have experimental state profiles. A3027 through A3030 offer eight-band custom EQ.
+- Identified HeyMelody devices can expose firmware, equalizer presets, gestures, wear detection, bass and spatial settings. The available options depend on device replies. Remove both earbuds before using the locator tone.
+
+Protocol references include [QuickBuds](https://github.com/spizganed/QuickBuds/tree/main/docs), [Galaxy Buds Client](https://github.com/ThePBone/GalaxyBudsClient) and [LibrePods](https://github.com/librepods-org/librepods).
+
+In 0.8.1 Bud Desk can also open a registered NTPodsAAP-compatible Windows
+driver directly, without the NTPods desktop software or background service.
+If a daemon is already installed its IPC is preferred. The public preview
+installer contains the user-mode transport only. A standalone production
+distribution requires a redistributable Microsoft-signed driver package.
+
+For the driver-inclusive release, run build-driver-component.ps1 on Windows
+with the authorized, production-signed NTPodsAAP-compatible INF/CAT/SYS
+package, then set AAP_DRIVER_SETUP to the resulting helper when running
+build-installer.sh. The script checks the Microsoft catalog signature and
+kernel-policy membership of the INF and SYS. Setup stages the verified files
+through Windows Plug and Play with elevation. Authorize redistribution before
+publishing. Test ANC on a clean Windows PC with Secure Boot enabled.

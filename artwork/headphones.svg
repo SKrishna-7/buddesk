@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="164" viewBox="0 0 200 164">
+<defs>
+<linearGradient id="band" x2="0" y2="1"><stop stop-color="#fcfcfc"/><stop offset=".35" stop-color="#9da2aa"/><stop offset=".6" stop-color="#eaecef"/><stop offset="1" stop-color="#56595e"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#82858c"/><stop offset=".2" stop-color="#fcfcfc"/><stop offset=".64" stop-color="#b6b9bf"/><stop offset=".8" stop-color="#eee"/><stop offset="1" stop-color="#74777e"/></linearGradient>
+<linearGradient id="pad"><stop stop-color="#101012"/><stop offset=".5" stop-color="#505156"/><stop offset="1" stop-color="#232427"/></linearGradient>
+<radialGradient id="shade"><stop stop-opacity=".65"/><stop offset="1" stop-opacity="0"/></radialGradient>
+<g id="cup" transform="rotate(-18 48 114)">
+<rect x="37" y="77" width="34" height="75" rx="16" fill="url(#pad)" stroke="#66676b"/>
+<rect x="18" y="80" width="33" height="70" rx="16" fill="url(#metal)"/>
+<rect x="13" y="93" width="17" height="43" rx="8" fill="url(#band)"/>
+<path d="M22 71v39" stroke="#5d6065" stroke-width="10" stroke-linecap="round"/>
+<path d="M22 71v39" stroke="url(#metal)" stroke-width="8" stroke-linecap="round"/>
+<circle cx="22" cy="110" r="4" fill="#b3b6bd"/>
+</g></defs>
+<ellipse cx="100" cy="153" rx="92" ry="10" fill="url(#shade)"/>
+<path d="M28 90C15 -9 185 -9 172 90" fill="none" stroke="#515357" stroke-width="17"/>
+<path d="M24 90C12 -16 188 -16 176 90" fill="none" stroke="url(#band)" stroke-width="12"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#cup"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#cup" transform="translate(200 0) scale(-1 1)"/>
+</svg>
