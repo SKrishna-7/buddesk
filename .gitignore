@@ -6,11 +6,10 @@ venv/
 .env.*
 *.log
 *.tmp
-/dist/
+dist/
 /bud-desk-site/
 /BudDesk-Setup-*.exe
 /bud-desk_*.deb
 /windows/build/
-/windows/dist/
 .vercel/
 .openai/
