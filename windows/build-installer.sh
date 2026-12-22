@@ -3,19 +3,24 @@ set -euo pipefail
 cd -- "$(dirname -- "$0")"
 
 APP_VERSION="${APP_VERSION:-0.8.1}"
-PY_VERSION="${PY_VERSION:-3.12.8}"
+PY_VERSION=3.12.8
 WORK_DIR="${WORK_DIR:-/tmp/buddesk-winbuild}"
 STAGE="$WORK_DIR/stage"
 OUT_DIR="$(pwd)/../dist"
 OUT_FILE="BudDesk-Setup-${APP_VERSION}.exe"
 
-mkdir -p "$WORK_DIR/wheels" "$OUT_DIR"
+mkdir -p "$WORK_DIR" "$OUT_DIR"
+WHEELS=$(mktemp -d "$WORK_DIR/wheels.XXXXXXXX")
+trap 'rm -rf -- "$WHEELS"' EXIT
 
 EMBED_ZIP="$WORK_DIR/python-${PY_VERSION}-embed-amd64.zip"
 if [[ ! -f "$EMBED_ZIP" ]]; then
   echo "Downloading Python ${PY_VERSION} embeddable amd64..."
   curl -fsSL -o "$EMBED_ZIP" "https://www.python.org/ftp/python/${PY_VERSION}/python-${PY_VERSION}-embed-amd64.zip"
 fi
+
+# Digest published in python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip.sigstore
+echo "8d3f33be9eb810f23c102f08475af2854e50484b8e4e06275e937be61ce3d2fb  $EMBED_ZIP" | sha256sum --check --strict
 
 PIP_BIN="${PIP_BIN:-}"
 if [[ -z "$PIP_BIN" ]]; then
@@ -30,24 +35,17 @@ if [[ -z "$PIP_BIN" ]]; then
   done
 fi
 
-if [[ -z "$(ls -A "$WORK_DIR/wheels" 2>/dev/null)" ]]; then
-  [[ -n "$PIP_BIN" ]] || { echo "pip3 not found; set PIP_BIN=/path/to/pip3"; exit 1; }
-  echo "Downloading Windows wheels..."
-  "$PIP_BIN" download \
-    --dest "$WORK_DIR/wheels" \
-    --platform win_amd64 \
-    --python-version 3.12 \
-    --implementation cp \
-    --abi cp312 \
-    --only-binary=:all: \
-    "PySide6-Essentials>=6.6" "pycaw>=20240210" "comtypes>=1.2.0"
-fi
+[[ -n "$PIP_BIN" ]] || { echo "pip3 not found; set PIP_BIN=/path/to/pip3"; exit 1; }
+"$PIP_BIN" download --require-hashes \
+  --dest "$WHEELS" \
+  --platform win_amd64 --python-version 3.12 --implementation cp --abi cp312 \
+  --only-binary=:all: -r installer-requirements.lock
 
 echo "Staging standalone Windows bundle..."
 rm -rf -- "$STAGE"
 mkdir -p "$STAGE/python/Lib/site-packages"
 
-python3 - "$EMBED_ZIP" "$WORK_DIR/wheels" "$STAGE" <<'PY'
+python3 - "$EMBED_ZIP" "$WHEELS" "$STAGE" <<'PY'
 from pathlib import Path
 import sys
 import zipfile
