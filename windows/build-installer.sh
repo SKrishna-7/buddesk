@@ -133,7 +133,7 @@ if [[ -n "${AAP_DRIVER_SETUP:-}" ]]; then
 else
   python3 -c 'from pathlib import Path; import sys; Path(sys.argv[1]).unlink(missing_ok=True)' "$WORK_DIR/aap-driver-setup.exe"
 fi
-cp installer.nsi "$WORK_DIR/installer.nsi"
+cp installer.nsi remove-installation.ps1 "$WORK_DIR/"
 
 echo "Building $OUT_DIR/$OUT_FILE with NSIS..."
 if command -v makensis >/dev/null 2>&1; then

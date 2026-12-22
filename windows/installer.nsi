@@ -20,7 +20,6 @@ Unicode True
 Name "${APP_NAME} ${APP_VERSION}"
 OutFile "${OUT_FILE}"
 InstallDir "$LOCALAPPDATA\Programs\BudDesk"
-InstallDirRegKey HKCU "${REG_KEY}" "InstallLocation"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
@@ -33,7 +32,6 @@ SetCompressorDictSize 64
 ; Wizard pages
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
-!insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 
 ; Finish page with "Launch Bud Desk" checkbox checked by default
@@ -54,6 +52,14 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "${APP_PUBLISHER}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "${APP_NAME} Setup"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${APP_VERSION}"
+
+Function .onInit
+  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\BudDesk"
+FunctionEnd
+
+Function un.onInit
+  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\BudDesk"
+FunctionEnd
 
 Function LaunchBudDesk
   SetOutPath "$INSTDIR"
@@ -128,10 +134,16 @@ LangString DESC_SecDesktop ${LANG_ENGLISH} "Places a ${APP_NAME} shortcut on you
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Section "Uninstall"
-  Delete "$DESKTOP\${APP_NAME}.lnk"
-  Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"
-  Delete "$SMPROGRAMS\${APP_NAME}\Uninstall ${APP_NAME}.lnk"
-  RMDir "$SMPROGRAMS\${APP_NAME}"
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR"
+  File "/oname=remove-installation.ps1" "remove-installation.ps1"
+  ClearErrors
+  ExecWait '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\remove-installation.ps1"' $0
+  IfErrors cleanup_failed
+  StrCmp $0 0 cleanup_done
+  cleanup_failed:
+  SetErrorLevel 1
+  Abort "Unable to safely remove the Bud Desk installation."
+  cleanup_done:
   DeleteRegKey HKCU "${REG_KEY}"
-  RMDir /r "$INSTDIR"
 SectionEnd
