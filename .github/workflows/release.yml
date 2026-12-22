@@ -3,14 +3,14 @@ name: Publish beta release
 on:
   push:
     tags:
-      - v0.8.1
+      - v-1
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-v0.8.1
+  group: release-v-1
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v0.8.1
+          ref: v-1
       - name: Verify installer checksums
         working-directory: website/downloads
         run: sha256sum -c Bud-Desk-0.8.1-SHA256.txt
@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if ! gh release view v0.8.1 >/dev/null 2>&1; then
-            gh release create v0.8.1 --verify-tag --prerelease               --title "Bud Desk 0.8.1 Beta"               --notes-file releases/v0.8.1.md
+          if ! gh release view v-1 >/dev/null 2>&1; then
+            gh release create v-1 --verify-tag --prerelease               --title "Bud Desk v-1 Beta"               --notes-file releases/v-1.md
           fi
-          gh release upload v0.8.1             website/downloads/BudDesk-Setup-0.8.1.exe             website/downloads/bud-desk_0.8.1_all.deb             website/downloads/Bud-Desk-0.8.1-SHA256.txt             --clobber
+          gh release upload v-1             website/downloads/BudDesk-Setup-0.8.1.exe             website/downloads/bud-desk_0.8.1_all.deb             website/downloads/Bud-Desk-0.8.1-SHA256.txt             --clobber
