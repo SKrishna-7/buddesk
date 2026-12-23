@@ -73,3 +73,19 @@ The packaged app combines MIT-licensed Bud Desk interface code and GPLv3
 vendor integrations. See the installed LICENSE and THIRD_PARTY_NOTICES.md
 for scope, library licenses and source access. Use the NSIS release build
 for distribution. The PyInstaller batch file is a local development build.
+
+## Signing a Windows installer
+
+On the publisher's Windows signing machine, use a publicly trusted code-signing
+certificate accessible through CurrentUser's Personal certificate store. Install
+the Windows SDK and run this in a PowerShell session with SignTool on PATH.
+
+```powershell
+.\windows\sign-installer.ps1 -Installer .\dist\BudDesk-Setup-0.8.1.exe -Thumbprint $publisherThumbprint -TimestampUrl $issuerTimestampUrl
+```
+
+Supply the certificate thumbprint and the issuer's RFC 3161 timestamp service.
+Generate release checksums from the signed file. The Linux release workflow
+currently rebuilds the installer and does not use a locally signed copy.
+Configure the publisher's signing service in that workflow before the checksum
+step to distribute signed tag builds.
