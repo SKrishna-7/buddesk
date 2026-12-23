@@ -145,8 +145,9 @@ class BudDeskWindow(WindowPanels, DeviceActions, QMainWindow):
     def refresh_all(self):
         self.syncing = True
         try:
-            self._refresh_devices()
-            self._refresh_audio()
+            with self.audio.snapshot():
+                self._refresh_devices()
+                self._refresh_audio()
             self._refresh_listening()
         finally:
             self.syncing = False

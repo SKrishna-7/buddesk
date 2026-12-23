@@ -147,5 +147,9 @@ Section "Uninstall"
   SetErrorLevel 1
   Abort "Unable to safely remove the Bud Desk installation."
   cleanup_done:
+  Delete "$DESKTOP\${APP_NAME}.lnk"
+  Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"
+  Delete "$SMPROGRAMS\${APP_NAME}\Uninstall ${APP_NAME}.lnk"
+  RMDir "$SMPROGRAMS\${APP_NAME}"
   DeleteRegKey HKCU "${REG_KEY}"
 SectionEnd

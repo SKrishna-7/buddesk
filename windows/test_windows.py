@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from airpods_meta import AirPodsSession, BATTERY, CONTROL, SERVICE as APPLE_SERVICE, notification
-from audio_win import classify_profile, endpoint_matches_device
+from audio_win import AudioController, classify_profile, endpoint_matches_device
 from devices_win import (
     DEVPROP_TYPE_BYTE,
     DEVPROP_TYPE_UINT32,
@@ -186,6 +186,53 @@ class WindowsBudDeskTests(unittest.TestCase):
         final = states.get(timeout=2)
         self.assertTrue(final["failed"])
         self.assertIn("RFCOMM", final["note"])
+
+    def test_audio_snapshot_enumerates_once_per_refresh(self):
+        dev = Mock()
+        dev.id = "{0.0.0.00000000}.{1111}"
+        dev.FriendlyName = "Headphones (Nord Buds 3)"
+        dev.state.name = "Active"
+        dev.properties = {"{78C34FC8-104A-4ACA-9EA4-524D52996E57} 256": r"BTHENUM\DEV_112233445566"}
+
+        speakers = Mock()
+        speakers.id = dev.id
+
+        audio = AudioController()
+        audio._available = True
+        audio._utilities = Mock()
+        audio._utilities.GetAllDevices.return_value = [dev]
+        audio._utilities.GetSpeakers.return_value = speakers
+
+        with audio.snapshot():
+            self.assertEqual(audio.render_endpoints(), [(dev.FriendlyName, r"BTHENUM\DEV_112233445566")])
+            self.assertEqual(audio.default_endpoint_id(), dev.id)
+            self.assertEqual(len(audio.endpoints_for_device("Nord Buds 3", "11:22:33:44:55:66")), 1)
+            self.assertEqual(len(audio.endpoints_for_device("Other Buds", "AA:BB:CC:DD:EE:FF")), 0)
+            self.assertEqual(audio.default_endpoint_id(), dev.id)
+            with audio.snapshot():
+                audio.render_endpoints()
+
+        self.assertEqual(audio._utilities.GetAllDevices.call_count, 1)
+        self.assertEqual(audio._utilities.GetSpeakers.call_count, 1)
+
+        # Outside snapshot(), calls re-query live state instead of returning stale data.
+        audio.render_endpoints()
+        audio.default_endpoint_id()
+        self.assertEqual(audio._utilities.GetAllDevices.call_count, 2)
+        self.assertEqual(audio._utilities.GetSpeakers.call_count, 2)
+
+    def test_installer_uninstall_removes_shortcuts(self):
+        script = (ROOT / "installer.nsi").read_text(encoding="utf-8")
+        uninstall_section = script.split('Section "Uninstall"', 1)[1]
+        cleanup = uninstall_section.split("cleanup_done:", 1)[1]
+        for expected in (
+            'Delete "$DESKTOP\\${APP_NAME}.lnk"',
+            'Delete "$SMPROGRAMS\\${APP_NAME}\\${APP_NAME}.lnk"',
+            'Delete "$SMPROGRAMS\\${APP_NAME}\\Uninstall ${APP_NAME}.lnk"',
+            'RMDir "$SMPROGRAMS\\${APP_NAME}"',
+            'DeleteRegKey HKCU "${REG_KEY}"',
+        ):
+            self.assertIn(expected, cleanup)
 
     def test_all_python_files_parse_cleanly(self):
         for py_file in sorted(ROOT.glob("*.py")):

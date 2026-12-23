@@ -1,4 +1,5 @@
 """Windows Core Audio backend: endpoints, volume, mute, and default output switching."""
+from contextlib import contextmanager
 from dataclasses import dataclass
 import sys
 
@@ -7,6 +8,7 @@ import sys
 E_CONSOLE = 0
 E_MULTIMEDIA = 1
 E_COMMUNICATIONS = 2
+_UNSET = object()
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,8 @@ class AudioController:
         self._policy_config = None
         self._comtypes = None
         self._pycaw = None
+        self._snapshot = None
+        self._default_snapshot = _UNSET
         if sys.platform != "win32":
             return
         try:
@@ -128,7 +132,26 @@ class AudioController:
             pass
         return ""
 
-    def default_endpoint_id(self):
+    @contextmanager
+    def snapshot(self):
+        """Cache active render endpoints, instance IDs, and default ID for one refresh pass."""
+        if self._snapshot is not None:
+            yield
+            return
+        self._snapshot = [(dev, self._endpoint_instance_id(dev)) for dev in self._active_devices()]
+        self._default_snapshot = self._query_default_endpoint_id()
+        try:
+            yield
+        finally:
+            self._snapshot = None
+            self._default_snapshot = _UNSET
+
+    def _active_endpoints(self):
+        if self._snapshot is not None:
+            return self._snapshot
+        return [(dev, self._endpoint_instance_id(dev)) for dev in self._active_devices()]
+
+    def _query_default_endpoint_id(self):
         if not self._available:
             return None
         try:
@@ -137,14 +160,18 @@ class AudioController:
         except Exception:
             return None
 
+    def default_endpoint_id(self):
+        if self._default_snapshot is not _UNSET:
+            return self._default_snapshot
+        return self._query_default_endpoint_id()
+
     def render_endpoints(self):
-        return [(dev.FriendlyName, self._endpoint_instance_id(dev)) for dev in self._active_devices()]
+        return [(dev.FriendlyName, inst_id) for dev, inst_id in self._active_endpoints()]
 
     def endpoints_for_device(self, device_name, address):
         """Return matching AudioEndpoint items, sorted with Stereo before Hands-Free."""
         matches = []
-        for dev in self._active_devices():
-            inst_id = self._endpoint_instance_id(dev)
+        for dev, inst_id in self._active_endpoints():
             if endpoint_matches_device(dev.FriendlyName, inst_id, device_name, address):
                 label, is_hf = classify_profile(dev.FriendlyName)
                 matches.append(
