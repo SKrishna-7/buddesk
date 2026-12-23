@@ -43,6 +43,8 @@ bud-desk
 
 Quit a previous Bud Desk instance from the system tray, run the installer, then launch Bud Desk from the Start menu. Pair and connect your headphones using Windows Bluetooth settings.
 
+The v-1 Windows installer is unsigned. Microsoft Defender SmartScreen may display an unrecognized-app warning, and Windows 11 Smart App Control may block Setup entirely. A publicly trusted signed installer is pending. Keep Windows protections enabled. See the [Windows installation and signing notes](windows/README.md#smart-app-control-and-smartscreen).
+
 ## Features
 
 - Paired device detection, connection management and device removal.

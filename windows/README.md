@@ -89,3 +89,27 @@ Generate release checksums from the signed file. The Linux release workflow
 currently rebuilds the installer and does not use a locally signed copy.
 Configure the publisher's signing service in that workflow before the checksum
 step to distribute signed tag builds.
+
+## Smart App Control and SmartScreen
+
+The v-1 installer is unsigned. Windows may report either of these messages:
+
+- **Smart App Control blocked an app that may be unsafe.** Windows could not
+  establish trust in the installer. Smart App Control has no individual-app
+  exception. Keep Smart App Control enabled and wait for a trusted release.
+- **Windows protected your PC.** SmartScreen does reputation checks on downloaded
+  applications. A new signed version may still show a reputation warning.
+
+The release publisher needs a public-trust code signing identity. Sign the
+installer and uninstaller, verify the signatures of the bundled executables and
+libraries, timestamp the signatures, and calculate checksums after signing.
+Test install, launch and uninstall on Windows 11 with Smart App Control enabled.
+
+For open-source projects, [SignPath Foundation](https://signpath.org/) offers
+free signing subject to its [eligibility conditions](https://signpath.org/terms).
+Bud Desk has not enrolled. Resolve the outstanding license provenance and
+redistribution items in THIRD_PARTY_NOTICES.md before applying. A commercial
+publicly trusted code-signing certificate is another option. Microsoft's
+Artifact Signing service has geographic eligibility restrictions.
+
+[Microsoft signing guidance](https://learn.microsoft.com/windows/apps/develop/smart-app-control/code-signing-for-smart-app-control)
