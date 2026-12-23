@@ -118,13 +118,13 @@ PY
 
 # Copy Bud Desk Windows app files & assets
 for file in \
-  bud_desk_win.py panels_win.py device_actions_win.py devices_win.py audio_win.py listening.py \
+  bud_desk_win.py updates.py panels_win.py device_actions_win.py devices_win.py audio_win.py listening.py \
   oneplus_win.py bud_tools.py galaxy.py soundcore.py airpods_meta.py aap_device.py tray_win.py style.qss \
   bud-desk.svg bud-desk.ico README.md; do
   cp "$file" "$STAGE/$file"
 done
 
-cp ../LICENSE ../THIRD_PARTY_NOTICES.md "$STAGE/"
+cp ../VERSION ../LICENSE ../THIRD_PARTY_NOTICES.md "$STAGE/"
 cp -r ../licenses "$STAGE/"
 cp qt-sources.sha256 "$STAGE/licenses/"
 cp -r ../artwork "$STAGE/"

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Bud Desk for Windows — Bluetooth headphone battery, audio, and listening controls."""
 import sys
+import threading
+import webbrowser
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
-from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
 from airpods_meta import AirPodsSession
 from audio_win import AudioController
 from devices_win import Devices
@@ -14,6 +16,7 @@ from soundcore import SoundcoreSession, service as soundcore_service
 from oneplus_win import DiscoveredSession, Session as HeyMelodySession
 from panels_win import ROOT, WindowPanels
 from device_actions_win import DeviceActions
+from updates import available_update, CHECK_INTERVAL_SECONDS, RELEASES_URL
 
 
 DRIVERS = {"soundcore": SoundcoreSession, "galaxy": GalaxySession, "apple": AirPodsSession, "heymelody": HeyMelodySession}
@@ -24,6 +27,7 @@ POLL_INTERVAL_MS = 3000
 class SignalBridge(QObject):
     """Marshals background worker events safely onto the Qt UI thread."""
 
+    update_available = Signal(str)
     listening_update = Signal(object, dict)
     action_finished = Signal(str, str, str)  # (kind, device_path, error_message)
 
@@ -48,6 +52,8 @@ class BudDeskWindow(WindowPanels, DeviceActions, QMainWindow):
         self.bridge = SignalBridge()
         self.bridge.listening_update.connect(self.receive_listening)
         self.bridge.action_finished.connect(self.on_action_finished)
+        self.bridge.update_available.connect(self.notify_update)
+        self.notified_update = None
 
         self.syncing = False
         self.quitting = False
@@ -76,6 +82,33 @@ class BudDeskWindow(WindowPanels, DeviceActions, QMainWindow):
         self.refresh_all()
         if not self.device:
             self.resize(self.width(), min(540, self.height()))
+
+    def start_update_checks(self):
+        QTimer.singleShot(3000, self.check_update)
+        self.update_timer = QTimer(self)
+        self.update_timer.timeout.connect(self.check_update)
+        self.update_timer.start(CHECK_INTERVAL_SECONDS * 1000)
+
+    def check_update(self):
+        def check():
+            version = available_update(ROOT)
+            if version and not self.quitting:
+                self.bridge.update_available.emit(version)
+        threading.Thread(target=check, daemon=True).start()
+
+    def notify_update(self, version):
+        if self.quitting or self.notified_update == version:
+            return
+        self.notified_update = version
+        dialog = QMessageBox(QMessageBox.Information, "Bud Desk update",
+                             f"Bud Desk {version} is available. Download it from GitHub.",
+                             parent=self)
+        view = dialog.addButton("View release", QMessageBox.AcceptRole)
+        dialog.addButton("Later", QMessageBox.RejectRole)
+        dialog.setAttribute(Qt.WA_DeleteOnClose)
+        dialog.finished.connect(lambda _: webbrowser.open(RELEASES_URL)
+                                if dialog.clickedButton() is view else None)
+        dialog.open()
 
     def show_and_focus(self):
         self.showNormal()
@@ -409,6 +442,7 @@ def main(argv=None):
         server.newConnection.connect(on_new_connection)
 
     window.show()
+    window.start_update_checks()
     return app.exec()
 
 

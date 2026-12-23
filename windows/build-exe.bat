@@ -26,6 +26,7 @@ if not exist ".venv\Scripts\python.exe" (
     --windowed ^
     --name "BudDesk" ^
     --icon "bud-desk.ico" ^
+    --add-data "../VERSION;." ^
     --add-data "../artwork;artwork" ^
     --add-data "style.qss;." ^
     --add-data "bud-desk.svg;." ^

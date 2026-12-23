@@ -153,6 +153,10 @@ For a new release, set the three-part application version in `VERSION` and point
 - Hearing assessment, firmware flashing and automatic cross-device handoff remain incomplete.
 - Device-reported battery readings may be partial or unavailable depending on OS and hardware.
 
+## Updates
+
+Bud Desk checks public GitHub releases shortly after launch and every six hours while running. When a newer installer version is published, it displays a notification with a link to the release page. Updates are installed manually. The request includes no headphone information.
+
 ## Privacy
 
 Battery history is stored locally on the user's device. Default history locations are the BudDesk folder under the Linux XDG state directory or Windows LocalAppData. Headphone state and commands travel over local Bluetooth and operating-system APIs.

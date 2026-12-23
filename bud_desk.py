@@ -1,5 +1,7 @@
 #!/usr/bin/python3
 import sys
+import threading
+import webbrowser
 
 from gtk_runtime import Gio, GLib, Gtk, Gvc
 from devices import Devices, audio_sink_matches
@@ -9,7 +11,8 @@ from windows.bud_tools import Journal
 from windows.soundcore import SoundcoreSession, service as soundcore_service
 from listening import MODES
 from oneplus import Session as HeyMelodySession
-from panels_gtk import WindowPanels, icon
+from panels_gtk import ROOT, WindowPanels, icon
+from windows.updates import available_update, CHECK_INTERVAL_SECONDS, RELEASES_URL
 from device_actions_gtk import DeviceActions
 
 
@@ -36,6 +39,7 @@ class Panel(WindowPanels, DeviceActions, Gtk.Application):
         self.session_key = None
         self.earbud_state = {}
         self.pending_change = None
+        self.notified_update = None
 
     def do_activate(self):
         if not self.window:
@@ -52,7 +56,36 @@ class Panel(WindowPanels, DeviceActions, Gtk.Application):
             head.show_all()
             self.render()
             self.window.show()
+            GLib.timeout_add_seconds(3, self.start_update_check, False)
+            GLib.timeout_add_seconds(CHECK_INTERVAL_SECONDS, self.start_update_check, True)
         self.window.present()
+
+    def start_update_check(self, repeat):
+        def check():
+            version = available_update(ROOT)
+            if version:
+                GLib.idle_add(self.notify_update, version)
+        threading.Thread(target=check, daemon=True).start()
+        return repeat
+
+    def notify_update(self, version):
+        if self.notified_update == version:
+            return GLib.SOURCE_REMOVE
+        self.notified_update = version
+        dialog = Gtk.MessageDialog(transient_for=self.window, modal=False,
+            message_type=Gtk.MessageType.INFO, buttons=Gtk.ButtonsType.NONE,
+            text=f"Bud Desk {version} is available")
+        dialog.format_secondary_text("Download the update from the official GitHub releases page.")
+        dialog.add_button("Later", Gtk.ResponseType.CANCEL)
+        dialog.add_button("View release", Gtk.ResponseType.ACCEPT)
+
+        def respond(widget, response):
+            widget.destroy()
+            if response == Gtk.ResponseType.ACCEPT:
+                webbrowser.open(RELEASES_URL)
+        dialog.connect("response", respond)
+        dialog.show()
+        return GLib.SOURCE_REMOVE
 
     def close_window(self, *_):
         if self.indicator:
