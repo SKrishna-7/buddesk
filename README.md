@@ -136,7 +136,10 @@ Open http://localhost:8000.
 1. Import this GitHub repository into Vercel.
 2. Set Root Directory to `website` and choose the Other framework preset.
 3. Set Output Directory to `.`. Leave Build Command and Install Command empty.
-4. Deploy. Download buttons use the assets attached to the GitHub `v-2` release.
+4. In the Vercel project dashboard, open **Analytics** and enable Web Analytics.
+5. Deploy. Download buttons use the assets attached to the GitHub `v-2` release.
+
+The static landing page loads Vercel's HTML analytics script. After deployment, visit the production site and check the Analytics dashboard for page views and visitors.
 
 Alternatively, deploy from the repository root using the included `vercel.json`, which sets Output Directory to `website`.
 
@@ -158,6 +161,9 @@ For a new release, set the three-part application version in `VERSION` and point
 Bud Desk checks public GitHub releases shortly after launch and every six hours while running. When a newer installer version is published, it displays a notification with a link to the release page. Updates are installed manually. The request includes no headphone information.
 
 ## Privacy
+
+The product website uses [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy) for aggregate site traffic, including page views, referral sources, approximate location and browser/device information.
+
 
 Battery history is stored locally on the user's device. Default history locations are the BudDesk folder under the Linux XDG state directory or Windows LocalAppData. Headphone state and commands travel over local Bluetooth and operating-system APIs.
 
