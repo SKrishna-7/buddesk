@@ -3,7 +3,7 @@
   <h1>Bud Desk</h1>
   <p><strong>Wireless listening, under your control.</strong></p>
   <p>A desktop control panel for wireless earbuds and headphones on Ubuntu and Windows.</p>
-  <img alt="Version" src="https://img.shields.io/badge/release-v--2%20beta-ff814e">
+  <img alt="Version" src="https://img.shields.io/badge/version-v0.9.0%20Beta-ff814e">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Ubuntu%20%7C%20Windows-333333">
   <img alt="Language" src="https://img.shields.io/badge/language-Python-3776ab">
 </div>
@@ -21,12 +21,12 @@ Bud Desk brings battery monitoring, everyday audio controls and compatible headp
 
 | Platform | Release | Installer |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | v-2 beta | [BudDesk-Setup-0.9.0.exe](https://github.com/SKrishna-7/buddesk/releases/download/v-2/BudDesk-Setup-0.9.0.exe) |
-| Ubuntu / GNOME | v-2 beta | [bud-desk_0.9.0_all.deb](https://github.com/SKrishna-7/buddesk/releases/download/v-2/bud-desk_0.9.0_all.deb) |
+| Windows 10 / 11 x64 | v0.9.0 Beta | [BudDesk-Setup-0.9.0.exe](https://github.com/SKrishna-7/buddesk/releases/download/v-2/BudDesk-Setup-0.9.0.exe) |
+| Ubuntu / GNOME | v0.9.0 Beta | [bud-desk_0.9.0_all.deb](https://github.com/SKrishna-7/buddesk/releases/download/v-2/bud-desk_0.9.0_all.deb) |
 
 [SHA-256 checksums](https://github.com/SKrishna-7/buddesk/releases/download/v-2/Bud-Desk-0.9.0-SHA256.txt)
 
-Release **v-2** packages application build **0.9.0**.
+Current release: **v0.9.0 Beta** (GitHub tag `v-2`).
 
 The Windows installer bundles the Python runtime and the desktop application. Windows AirPods advanced controls require a compatible AAP driver that is separately distributed.
 
@@ -43,7 +43,7 @@ bud-desk
 
 Quit a previous Bud Desk instance from the system tray, run the installer, then launch Bud Desk from the Start menu. Pair and connect your headphones using Windows Bluetooth settings.
 
-The v-2 Windows installer is unsigned. Microsoft Defender SmartScreen may display an unrecognized-app warning, and Windows 11 Smart App Control may block Setup entirely. A publicly trusted signed installer is pending. Keep Windows protections enabled. See the [Windows installation and signing notes](windows/README.md#smart-app-control-and-smartscreen).
+The v0.9.0 Beta Windows installer is unsigned. Microsoft Defender SmartScreen may display an unrecognized-app warning, and Windows 11 Smart App Control may block Setup entirely. A publicly trusted signed installer is pending. Keep Windows protections enabled. See the [Windows installation and signing notes](windows/README.md#smart-app-control-and-smartscreen).
 
 ## Features
 
