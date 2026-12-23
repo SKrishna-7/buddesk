@@ -63,8 +63,9 @@ and [NTPods](https://github.com/arctumn/ntpods/tree/188e45df20259b616ce155be8120
   and [Qt module sources](https://download.qt.io/archive/qt/6.12/6.12.1/submodules/).
 - The wheels also contain Microsoft's Visual C++ runtime DLLs and a Mesa 11.2.2
   software OpenGL DLL (opengl32sw.dll). These have separate redistribution
-  terms. Verification of the exact binary notices and redistribution rights
-  for these components remains open before publishing the Windows installer.
+  terms. Qt’s published renderer notices are in licenses/Mesa-llvmpipe.txt.
+  Verify the exact binary coverage and the distributor’s entitlement for the
+  Microsoft runtime before publishing the Windows installer.
 - An optional externally supplied AAP kernel driver requires its own license,
   notices and redistribution authorization. The default installer ships the
   Python client.
