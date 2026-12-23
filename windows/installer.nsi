@@ -30,6 +30,7 @@ SetCompressorDictSize 64
 !define MUI_ABORTWARNING
 
 ; Wizard pages
+!define MUI_WELCOMEPAGE_TEXT "Bud Desk uses Qt, PySide6 and Shiboken under LGPLv3. Installed license notices include instructions for obtaining the library sources and using a compatible replacement."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_INSTFILES
@@ -48,6 +49,7 @@ SetCompressorDictSize 64
 
 VIProductVersion "${APP_VERSION}.0"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "${APP_NAME}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "Bud Desk contributions: Copyright (c) 2026 Suresh Krishnan. See installed notices."
 VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "${APP_PUBLISHER}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "${APP_NAME} Setup"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${APP_VERSION}"

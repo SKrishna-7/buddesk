@@ -1,0 +1,41 @@
+Bud Desk license scope
+
+The MIT grant below applies to the original Bud Desk interface, packaging,
+documentation and newly drawn artwork in this revision, and other original
+Bud Desk code for which Suresh Krishnan holds the rights.
+
+For the following vendor protocol files, Suresh Krishnan licenses his
+original contributions under the GNU General Public License, version 3 only
+(SPDX: GPL-3.0-only), as reproduced in licenses/GPL-3.0.txt:
+
+  oneplus.py, airpods.py, windows/oneplus_win.py, windows/bud_tools.py,
+  windows/galaxy.py, windows/soundcore.py, windows/airpods_meta.py,
+  windows/aap_device.py
+
+Bud Desk distributes the application combining those modules under GPLv3.
+The MIT terms remain available for the MIT portions on their own. Both grants
+are limited to rights held by the named copyright holder.
+Third-party contributions, dependencies and trademarks retain their respective
+terms. See THIRD_PARTY_NOTICES.md for references and outstanding items.
+
+MIT License
+
+Copyright (c) 2026 Suresh Krishnan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

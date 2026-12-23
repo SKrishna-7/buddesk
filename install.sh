@@ -6,6 +6,8 @@ app_dir="$data_dir/bud-desk"
 app_id=io.github.buddesk.Panel
 install -d "$app_dir" "$data_dir/applications" "$data_dir/icons/hicolor/scalable/apps"
 install -m 644 gtk_runtime.py panels_gtk.py device_actions_gtk.py devices.py listening.py airpods.py oneplus.py indicator.py panel.css bud-desk.svg "$app_dir"
+install -m 644 LICENSE THIRD_PARTY_NOTICES.md "$app_dir/"
+install -D -m 644 licenses/GPL-3.0.txt "$app_dir/licenses/GPL-3.0.txt"
 install -d "$app_dir/artwork"
 install -d "$app_dir/windows"
 install -m 644 windows/bud_tools.py windows/galaxy.py windows/soundcore.py "$app_dir/windows/"

@@ -66,3 +66,10 @@ build-installer.sh. The script checks the Microsoft catalog signature and
 kernel-policy membership of the INF and SYS. Setup stages the verified files
 through Windows Plug and Play with elevation. Authorize redistribution before
 publishing. Test ANC on a clean Windows PC with Secure Boot enabled.
+
+## License
+
+The packaged app combines MIT-licensed Bud Desk interface code and GPLv3
+vendor integrations. See the installed LICENSE and THIRD_PARTY_NOTICES.md
+for scope, library licenses and source access. Use the NSIS release build
+for distribution. The PyInstaller batch file is a local development build.

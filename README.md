@@ -165,4 +165,6 @@ Protocol references and related open-source projects include [QuickBuds](https:/
 
 ## Licensing
 
-A project license has not yet been selected. Review applicable third-party licensing and redistribution requirements before public distribution, including the bundled runtime, dependencies and any driver components. Product and brand names belong to their respective owners.
+Bud Desk uses MIT for its original interface, packaging, documentation and new artwork. The author's contributions to the vendor protocol modules use GPLv3, including the OnePlus drivers on both platforms. The combined application is distributed under GPLv3. The provenance notes identify third-party material still under review. This licensing update applies to this source revision. The published v-1 assets predate it. [License](LICENSE) · [Third-party notices and provenance](THIRD_PARTY_NOTICES.md)
+
+The Windows installer uses LGPLv3 Qt libraries. New release builds also attach the pinned Qt Base, Qt SVG and Qt for Python source archives. Review the pending driver provenance and Windows binary redistribution items before publishing a new build.

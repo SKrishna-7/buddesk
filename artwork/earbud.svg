@@ -1,20 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="94" viewBox="0 0 132 94">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 94" width="132" height="94">
   <defs>
-    <linearGradient id="stem"><stop stop-color="#869b9b"/><stop offset=".24" stop-color="#dce6e5"/><stop offset=".52" stop-color="#fff"/><stop offset=".78" stop-color="#e6edec"/><stop offset="1" stop-color="#a4b6b7"/></linearGradient>
-    <radialGradient id="shell" cx=".38" cy=".22" r=".8"><stop stop-color="white"/><stop offset=".52" stop-color="#f3f7f6"/><stop offset=".76" stop-color="#cddada"/><stop offset=".93" stop-color="#a5b8b9"/><stop offset="1" stop-color="#91a4a4"/></radialGradient>
-    <linearGradient id="tip" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8fbf9"/><stop offset=".58" stop-color="#e4eceb"/><stop offset="1" stop-color="#9cadae"/></linearGradient>
-    <radialGradient id="shadow"><stop stop-color="#021718" stop-opacity=".7"/><stop offset="1" stop-color="#021718" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ceramic" x2=".8" y2=".9"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#e8eef0"/><stop offset="1" stop-color="#8996a0"/></linearGradient>
+    <linearGradient id="shaft"><stop stop-color="#8998a0"/><stop offset=".35" stop-color="#fcffff"/><stop offset=".76" stop-color="#d1dadc"/><stop offset="1" stop-color="#a1aeb5"/></linearGradient>
   </defs>
-  <ellipse cx="66" cy="85" rx="32" ry="5" fill="url(#shadow)"/>
-  <g transform="rotate(19 65 46)">
-    <path d="M68 30 Q78 27 81 39 L80 73 Q79 80 73 80 Q67 80 67 74 Z" fill="url(#stem)" stroke="#879c9c" stroke-width=".6"/>
-    <path d="M68 75 Q73 78 79 74" stroke="#718789" fill="none"/>
-    <path d="M77 48 L76.5 67" stroke="#afc1c0" fill="none" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M49 21 C57 9 76 10 83 21 C91 34 83 45 73 48 C62 52 48 47 45 38 Q42 29 49 21Z" fill="url(#shell)" stroke="#b5c5c6" stroke-width=".6"/>
-    <path d="M53 21 C59 14 70 13 76 17" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="74" cy="25" rx="7.1" ry="3.6" transform="rotate(-9 74 25)" fill="#263031" stroke="#9faeae" stroke-width=".8"/>
-    <path d="M49 23 Q54 24 54 30 Q53 37 47 40 L40 40 Q33 37 34 30 Q36 21 43 21Z" fill="url(#tip)" stroke="#a9baba" stroke-width=".8"/>
-    <ellipse cx="40" cy="31" rx="4" ry="6.8" transform="rotate(20 40 31)" fill="#839797"/>
-    <ellipse cx="40" cy="31" rx="2.6" ry="5" transform="rotate(20 40 31)" fill="#263031"/>
+  <ellipse cx="68" cy="84" rx="28" ry="3" fill="#101116" opacity=".32"/>
+  <g transform="rotate(16 68 44)">
+    <rect x="66" y="29" width="16" height="51" rx="8" fill="url(#shaft)"/>
+    <path d="M78 76q-4 4-9 0" fill="none" stroke="#849096" stroke-width="1.6"/>
+    <path d="M43 22q9-15 25-12 19 2 20 19 1 14-12 18-13 4-26-5-11-6-7-20Z" fill="url(#ceramic)"/>
+    <ellipse cx="45" cy="28" rx="11" ry="13" fill="#c8d1d3"/>
+    <ellipse cx="42" cy="28" rx="6" ry="9" fill="#495158"/>
+    <path d="m75 17 5 4" stroke="#58616a" stroke-width="3.5" stroke-linecap="round"/>
   </g>
 </svg>

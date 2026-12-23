@@ -64,8 +64,7 @@ class AudioController:
             return
         try:
             import comtypes
-            from comtypes import CLSCTX_ALL, GUID, COMMETHOD, HRESULT, IUnknown
-            from ctypes import wintypes, c_void_p, c_int
+            from comtypes import CLSCTX_ALL
             from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
 
             comtypes.CoInitialize()
@@ -74,26 +73,6 @@ class AudioController:
             self._volume_iid = IAudioEndpointVolume
             self._utilities = AudioUtilities
 
-            # Undocumented Windows 10/11 COM interface used to switch default output devices.
-            class IPolicyConfig(IUnknown):
-                _iid_ = GUID("{F8679F50-850A-41CF-9C72-430F290290C8}")
-                _methods_ = [
-                    COMMETHOD([], HRESULT, "GetMixFormat", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["out"], c_void_p, "ppFormat")),
-                    COMMETHOD([], HRESULT, "GetDeviceFormat", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_int, "bDefault"), (["out"], c_void_p, "ppFormat")),
-                    COMMETHOD([], HRESULT, "ResetDeviceFormat", (["in"], wintypes.LPCWSTR, "pszDeviceName")),
-                    COMMETHOD([], HRESULT, "SetDeviceFormat", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_void_p, "pEndpointFormat"), (["in"], c_void_p, "pMixFormat")),
-                    COMMETHOD([], HRESULT, "GetProcessingPeriod", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_int, "bDefault"), (["out"], c_void_p, "pmftDefaultPeriod"), (["out"], c_void_p, "pmftMinimumPeriod")),
-                    COMMETHOD([], HRESULT, "SetProcessingPeriod", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_void_p, "pmftPeriod")),
-                    COMMETHOD([], HRESULT, "GetShareMode", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["out"], c_void_p, "pMode")),
-                    COMMETHOD([], HRESULT, "SetShareMode", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_void_p, "pMode")),
-                    COMMETHOD([], HRESULT, "GetPropertyValue", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_void_p, "key"), (["out"], c_void_p, "pv")),
-                    COMMETHOD([], HRESULT, "SetPropertyValue", (["in"], wintypes.LPCWSTR, "pszDeviceName"), (["in"], c_void_p, "key"), (["in"], c_void_p, "pv")),
-                    COMMETHOD([], HRESULT, "SetDefaultEndpoint", (["in"], wintypes.LPCWSTR, "wszDeviceId"), (["in"], c_int, "eRole")),
-                    COMMETHOD([], HRESULT, "SetEndpointVisibility", (["in"], wintypes.LPCWSTR, "wszDeviceId"), (["in"], c_int, "bVisible")),
-                ]
-
-            self._policy_clsid = GUID("{870AF99C-171D-4F9E-AF0D-E63DF40C2BC9}")
-            self._policy_iface = IPolicyConfig
             self._available = True
         except Exception as error:
             self._last_error = f"Audio controls unavailable ({error})."
@@ -108,8 +87,11 @@ class AudioController:
 
     def _get_policy_config(self):
         if self._policy_config is None:
+            from pycaw.api.policyconfig import IPolicyConfig
+            from pycaw.constants import CLSID_CPolicyConfigClient
+
             self._policy_config = self._comtypes.CoCreateInstance(
-                self._policy_clsid, interface=self._policy_iface
+                CLSID_CPolicyConfigClient, interface=IPolicyConfig
             )
         return self._policy_config
 

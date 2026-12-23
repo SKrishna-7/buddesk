@@ -13,6 +13,8 @@ app_id=io.github.buddesk.Panel
 
 # Stage the same application, resources and menu entry as the user installer.
 XDG_DATA_HOME="$share" ./install.sh
+install -d "$share/doc/$package"
+cat LICENSE THIRD_PARTY_NOTICES.md licenses/GPL-3.0.txt > "$share/doc/$package/copyright"
 sed -i 's|^Exec=.*|Exec=bud-desk|' "$share/applications/$app_id.desktop"
 chmod 644 "$share/applications/$app_id.desktop"
 install -d "$root/usr/bin" "$root/DEBIAN"

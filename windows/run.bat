@@ -22,7 +22,7 @@ if not exist ".venv\Scripts\python.exe" (
     %PY% -m venv .venv || goto :fail
 )
 
-".venv\Scripts\python.exe" -c "import PySide6, pycaw, comtypes" >nul 2>nul
+".venv\Scripts\python.exe" -c "import PySide6, comtypes; from pycaw.api.policyconfig import IPolicyConfig" >nul 2>nul
 if %errorlevel% neq 0 (
     echo Installing Bud Desk dependencies...
     ".venv\Scripts\python.exe" -m pip install --upgrade pip || goto :fail

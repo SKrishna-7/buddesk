@@ -124,6 +124,9 @@ for file in \
   cp "$file" "$STAGE/$file"
 done
 
+cp ../LICENSE ../THIRD_PARTY_NOTICES.md "$STAGE/"
+cp -r ../licenses "$STAGE/"
+cp qt-sources.sha256 "$STAGE/licenses/"
 cp -r ../artwork "$STAGE/"
 # Include only the explicitly supplied component, even when reusing a build directory.
 if [[ -n "${AAP_DRIVER_SETUP:-}" ]]; then

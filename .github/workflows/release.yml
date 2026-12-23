@@ -28,6 +28,19 @@ jobs:
           PIP_BIN=/usr/bin/pip3 ./windows/build-installer.sh
           cd dist
           sha256sum "BudDesk-Setup-$version.exe" "bud-desk_${version}_all.deb" > "Bud-Desk-$version-SHA256.txt"
+      - name: Prepare corresponding Qt sources
+        working-directory: dist
+        run: |
+          while read -r digest archive; do
+            case "$archive" in
+              pyside-setup-*) base=https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src ;;
+              qtbase-*|qtsvg-*) base=https://download.qt.io/archive/qt/6.12/6.12.1/submodules ;;
+              *) exit 1 ;;
+            esac
+            curl --fail --location --retry 3 --output "$archive" "$base/$archive"
+          done < ../windows/qt-sources.sha256
+          sha256sum --check --strict ../windows/qt-sources.sha256
+          cat ../windows/qt-sources.sha256 >> "Bud-Desk-$(cat ../VERSION)-SHA256.txt"
       - name: Publish a new release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,4 +49,4 @@ jobs:
           version=$(cat VERSION)
           gh release create "$TAG" --verify-tag --generate-notes \
             "dist/BudDesk-Setup-$version.exe" "dist/bud-desk_${version}_all.deb" \
-            "dist/Bud-Desk-$version-SHA256.txt"
+            "dist/Bud-Desk-$version-SHA256.txt" dist/*-everywhere-src-*.tar.xz
