@@ -47,6 +47,13 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(cat VERSION)
-          gh release create "$TAG" --verify-tag --generate-notes \
+          notes="releases/$TAG.md"
+          release_args=(--verify-tag --prerelease --title "Bud Desk $TAG Beta")
+          if [[ -f "$notes" ]]; then
+            release_args+=(--notes-file "$notes")
+          else
+            release_args+=(--generate-notes)
+          fi
+          gh release create "$TAG" "${release_args[@]}" \
             "dist/BudDesk-Setup-$version.exe" "dist/bud-desk_${version}_all.deb" \
             "dist/Bud-Desk-$version-SHA256.txt" dist/*-everywhere-src-*.tar.xz

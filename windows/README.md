@@ -81,7 +81,7 @@ certificate accessible through CurrentUser's Personal certificate store. Install
 the Windows SDK and run this in a PowerShell session with SignTool on PATH.
 
 ```powershell
-.\windows\sign-installer.ps1 -Installer .\dist\BudDesk-Setup-0.8.1.exe -Thumbprint $publisherThumbprint -TimestampUrl $issuerTimestampUrl
+.\windows\sign-installer.ps1 -Installer .\dist\BudDesk-Setup-0.9.0.exe -Thumbprint $publisherThumbprint -TimestampUrl $issuerTimestampUrl
 ```
 
 Supply the certificate thumbprint and the issuer's RFC 3161 timestamp service.
@@ -92,7 +92,7 @@ step to distribute signed tag builds.
 
 ## Smart App Control and SmartScreen
 
-The v-1 installer is unsigned. Windows may report either of these messages:
+The v-2 installer is unsigned. Windows may report either of these messages:
 
 - **Smart App Control blocked an app that may be unsafe.** Windows could not
   establish trust in the installer. Smart App Control has no individual-app

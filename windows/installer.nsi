@@ -4,7 +4,7 @@ Unicode True
 !include "FileFunc.nsh"
 
 !ifndef APP_VERSION
-  !define APP_VERSION "0.8.1"
+  !define APP_VERSION "0.9.0"
 !endif
 !ifndef STAGE_DIR
   !define STAGE_DIR "stage"
